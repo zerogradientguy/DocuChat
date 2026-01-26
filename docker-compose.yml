@@ -20,21 +20,6 @@ services:
       - docuchat_uploads:/app/uploads
       - docuchat_data:/app/data
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 10s
-    # Resource limits for t3.micro (1 vCPU, 1GB RAM)
-    deploy:
-      resources:
-        limits:
-          cpus: '1.0'
-          memory: 900M
-        reservations:
-          cpus: '0.5'
-          memory: 512M
 
 volumes:
   docuchat_uploads:

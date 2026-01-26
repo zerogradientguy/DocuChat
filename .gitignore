@@ -1,0 +1,136 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+.conda/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+
+# Application Data
+uploads/
+data/
+!uploads/.gitkeep
+!data/.gitkeep
+
+# PDF files (uploaded documents)
+*.pdf
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Docker
+.docker/
+docker-compose.override.yml
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ML/AI Model Caches
+.cache/
+*.h5
+*.pkl
+*.pickle
+*.joblib
+
+# Hugging Face
+~/.cache/huggingface/
+.huggingface/
+
+# Sentence Transformers Cache
+sentence_transformers/
+
+# PyTorch
+*.pt
+*.pth
+*.onnx
+
+# FAISS
+*.faiss
+*.index
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+.temp/
+tmp/
+
+# Node (if frontend build tools used)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Misc
+*.orig
+*.rej
+.git/
+.gitattributes
+
+docs
+.claude

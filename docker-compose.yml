@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  docuchat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: docuchat
+    ports:
+      - "8000:8000"
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-meta-llama/llama-3.2-3b-instruct:free}
+      - EMBEDDING_MODEL=${EMBEDDING_MODEL:-all-MiniLM-L6-v2}
+      - MAX_FILE_SIZE=${MAX_FILE_SIZE:-10485760}
+      - CHUNK_SIZE=${CHUNK_SIZE:-500}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-50}
+      - TOP_K_RESULTS=${TOP_K_RESULTS:-3}
+    volumes:
+      - docuchat_uploads:/app/uploads
+      - docuchat_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    # Resource limits for t3.micro (1 vCPU, 1GB RAM)
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 900M
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+volumes:
+  docuchat_uploads:
+  docuchat_data:

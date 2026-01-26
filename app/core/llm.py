@@ -92,7 +92,25 @@ Please answer based on the context provided above."""
                     "X-Title": self.app_name
                 }
             )
-            return response.choices[0].message.content
+
+            # Check if response has choices
+            if not hasattr(response, 'choices') or response.choices is None:
+                return "The model returned an invalid response structure. Please try again."
+
+            if len(response.choices) == 0:
+                return "The model returned an empty response. Please try again or try a different question."
+
+            choice = response.choices[0]
+            if not hasattr(choice, 'message') or choice.message is None:
+                return "The model returned a response without a message. Please try again."
+
+            content = choice.message.content
+            if not content:
+                return "The model returned no content. Please try again."
+
+            return content
+        except IndexError as e:
+            return f"Error accessing response data: {str(e)}. The model may be unavailable."
         except Exception as e:
             error_msg = str(e)
             # Handle common OpenRouter errors
@@ -100,7 +118,7 @@ Please answer based on the context provided above."""
                 return "I'm currently rate limited. Please try again in a moment."
             elif "invalid api key" in error_msg.lower():
                 return "API key configuration error. Please check your OpenRouter API key."
-            return f"I encountered an error generating a response: {error_msg}"
+            return f"I encountered an error: {error_msg}"
 
     def _fallback_response(self, query: str, context: List[Tuple[str, float]]) -> str:
         """

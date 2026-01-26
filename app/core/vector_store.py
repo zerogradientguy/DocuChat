@@ -122,6 +122,10 @@ class VectorStore:
             if idx == -1:
                 continue
 
+            # Bounds check to prevent index out of range
+            if idx >= len(self.chunks):
+                continue
+
             chunk_data = self.chunks[idx]
 
             # Filter by document if specified
